@@ -1,0 +1,11 @@
+[
+  {
+    "name": "ReloadOnChange",
+    "type": "Module",
+    "desc": "Reloads the Hammerspoon configuration when the content of a watched file changes.",
+    "version": "1.0",
+    "author": "igreg",
+    "homepage": "https://github.com/igreg/hammerspoon-spoons",
+    "license": "MIT - https://opensource.org/licenses/MIT"
+  }
+]
