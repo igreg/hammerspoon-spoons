@@ -25,7 +25,7 @@ obj.mapping = {
   botleft = { obj.mash, '3' },
   botright = { obj.mash, '4' },
   leftThird = { obj.mash, 'h' },
-  centerThird1 = { obj.mash, 'j' },
+  centerThird = { obj.mash, 'j' },
   centerThird2 = { obj.mash, 'k' },
   rightThird = { obj.mash, 'l' },
   topLeftThird = { obj.mash, '5' },
@@ -56,8 +56,7 @@ local units = {
   botright50    = { x = 0.50, y = 0.50, w = 0.50, h = 0.50 },
 
   leftThird = { x = 0.00, y = 0.00, w = 1/3, h = 1.00 },
-  centerThird1 = { x = 1/3, y = 0.00, w = 1/3, h = 1.00 },
-  centerThird2 = { x = 1/3, y = 0.00, w = 1/3, h = 1.00 },
+  centerThird = { x = 1/3, y = 0.00, w = 1/3, h = 1.00 },
   rightThird = { x = 2/3, y = 0.00, w = 1/3, h = 1.00 },
 
   topLeftThird = { x = 0.00, y = 0.00, w = 1/3, h = 0.50 },
@@ -68,6 +67,13 @@ local units = {
   bottomRightThird = { x = 2/3, y = 0.50, w = 1/3, h = 0.50 },
 
   maximum       = { x = 0.00, y = 0.00, w = 1.00, h = 1.00 },
+}
+
+local latestMove = {
+  windowId = -1,
+  direction = 'unknown',
+  stepX = -1,
+  stepY = -1,
 }
 
 function move(unit) hs.window.focusedWindow():move(unit, nil, true, 0) end
@@ -143,51 +149,51 @@ function obj:botright() move(units.botright50, nil, true, 0) end
 
 function obj:leftThird()
   latestMove.direction = 'leftThird'
-  self:move(units.leftThird)
+  move(units.leftThird)
 end
 
-function obj:centerThird1()
-  latestMove.direction = 'centerThird1'
-  self:move(units.centerThird1)
+function obj:centerThird()
+  latestMove.direction = 'centerThird'
+  move(units.centerThird)
 end
 function obj:centerThird2()
-  latestMove.direction = 'centerThird2'
-  self:move(units.centerThird2)
+  latestMove.direction = 'centerThird'
+  move(units.centerThird)
 end
 
 function obj:rightThird()
   latestMove.direction = 'rightThird'
-  self:move(units.rightThird)
+  move(units.rightThird)
 end
 
 function obj:topLeftThird()
   latestMove.direction = 'topLeftThird'
-  self:move(units.topLeftThird)
+  move(units.topLeftThird)
 end
 
 function obj:topCenterThird()
   latestMove.direction = 'topCenterThird'
-  self:move(units.topCenterThird)
+  move(units.topCenterThird)
 end
 
 function obj:topRightThird()
   latestMove.direction = 'topRightThird'
-  self:move(units.topRightThird)
+  move(units.topRightThird)
 end
 
 function obj:bottomLeftThird()
   latestMove.direction = 'bottomLeftThird'
-  self:move(units.bottomLeftThird)
+  move(units.bottomLeftThird)
 end
 
 function obj:bottomCenterThird()
   latestMove.direction = 'bottomCenterThird'
-  self:move(units.bottomCenterThird)
+  move(units.bottomCenterThird)
 end
 
 function obj:bottomRightThird()
   latestMove.direction = 'bottomRightThird'
-  self:move(units.bottomRightThird)
+  move(units.bottomRightThird)
 end
 
 function obj:maximum() move(units.maximum, nil, true, 0) end
@@ -247,7 +253,7 @@ function obj:bindHotkeys(mapping)
   hs.hotkey.bind(self.mapping.botleft[1], self.mapping.botleft[2], function() self:botleft() end)
   hs.hotkey.bind(self.mapping.botright[1], self.mapping.botright[2], function() self:botright() end)
   hs.hotkey.bind(self.mapping.leftThird[1], self.mapping.leftThird[2], function() self:leftThird() end)
-  hs.hotkey.bind(self.mapping.centerThird1[1], self.mapping.centerThird1[2], function() self:centerThird1() end)
+  hs.hotkey.bind(self.mapping.centerThird[1], self.mapping.centerThird[2], function() self:centerThird() end)
   hs.hotkey.bind(self.mapping.centerThird2[1], self.mapping.centerThird2[2], function() self:centerThird2() end)
   hs.hotkey.bind(self.mapping.rightThird[1], self.mapping.rightThird[2], function() self:rightThird() end)
   hs.hotkey.bind(self.mapping.topLeftThird[1], self.mapping.topLeftThird[2], function() self:topLeftThird() end)
