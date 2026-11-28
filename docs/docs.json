@@ -7,5 +7,14 @@
     "author": "igreg",
     "homepage": "https://github.com/igreg/hammerspoon-spoons",
     "license": "MIT - https://opensource.org/licenses/MIT"
+  },
+  {
+    "name": "ShiftIt",
+    "type": "Module",
+    "desc": "Manages windows and positions in MacOS with key binding from ShiftIt.",
+    "version": "1.2",
+    "author": "Peter Klijn + Gregory Becker",
+    "homepage": "https://github.com/peterklijn/hammerspoon-shiftit",
+    "license": "https://github.com/peterklijn/hammerspoon-shiftit/blob/master/LICENSE.md"
   }
 ]
